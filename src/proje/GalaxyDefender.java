@@ -17,6 +17,8 @@ public class GalaxyDefender extends JFrame {
     ChapterPanel chapters;
     GamePanel game;
     int shipIndex = 0;
+    String screen = "menu";
+    KeyCombo combo;
 
     public GalaxyDefender() {
         setTitle("Galaxy Defender");
@@ -33,6 +35,7 @@ public class GalaxyDefender extends JFrame {
         root.add(chapters, "chapters");
         root.add(game, "game");
         add(root);
+        combo = new KeyCombo(this);
 
         pack();
         setLocationRelativeTo(null);
@@ -46,6 +49,7 @@ public class GalaxyDefender extends JFrame {
         hangar.timer.stop();
         chapters.open(difficulty);
         Sound.music("menu");
+        screen = "chapters";
         cards.show(root, "chapters");
         chapters.requestFocusInWindow();
     }
@@ -55,6 +59,7 @@ public class GalaxyDefender extends JFrame {
         chapters.timer.stop();
         hangar.open(mode, difficulty, shipIndex, chapter);
         Sound.music("menu");
+        screen = "hangar";
         cards.show(root, "hangar");
         hangar.requestFocusInWindow();
     }
@@ -63,6 +68,7 @@ public class GalaxyDefender extends JFrame {
         shipIndex = ship;
         Sound.play("launch");
         hangar.timer.stop();
+        screen = "game";
         cards.show(root, "game");
         game.start(mode, difficulty, ship, chapter);
         game.requestFocusInWindow();
@@ -74,6 +80,7 @@ public class GalaxyDefender extends JFrame {
         chapters.timer.stop();
         menu.refresh();
         Sound.music("menu");
+        screen = "menu";
         cards.show(root, "menu");
         menu.timer.start();
         menu.requestFocusInWindow();

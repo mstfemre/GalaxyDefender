@@ -131,6 +131,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
         lives = ship.lives;
         highScore = HighScore.get(mode);
         newRecord = false;
+        KeyCombo.used = KeyCombo.guard;
         begin();
     }
 
@@ -534,7 +535,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
     }
 
     boolean canBeHit() {
-        return invincible == 0 && !phaseOn() && player.dashTime == 0;
+        return invincible == 0 && !phaseOn() && player.dashTime == 0 && !KeyCombo.guard;
     }
 
     Rectangle hitBox() {
@@ -702,6 +703,20 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
                 Sound.play("siren");
             }
         }
+    }
+
+    boolean skipToBoss() {
+        if (boss != null || bossWarning > 0) {
+            return false;
+        }
+        for (Alien a : aliens) {
+            explosions.add(new Explosion(a.x + Alien.WIDTH / 2, a.y + Alien.HEIGHT / 2, 12, null));
+        }
+        aliens.clear();
+        enemyBullets.clear();
+        wave = 3;
+        bannerTime = 0;
+        return true;
     }
 
     double slowFactor() {
@@ -984,7 +999,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
         if (chapter == Chapter.ALL.length - 1) {
             victory = true;
         }
-        if (score > highScore) {
+        if (score > highScore && !KeyCombo.used) {
             highScore = score;
             HighScore.save(mode, score);
             newRecord = true;
@@ -1194,7 +1209,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
         alienShootTimer.stop();
         speedTimer.stop();
         fire = false;
-        if (score > highScore) {
+        if (score > highScore && !KeyCombo.used) {
             highScore = score;
             HighScore.save(mode, score);
             newRecord = true;
@@ -1326,6 +1341,13 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
         if (player != null && lives > 0 && barrier) {
             drawBarrier(w);
         }
+        if (player != null && lives > 0 && KeyCombo.guard) {
+            int ga = 90 + (frames % 30) * 5;
+            w.setStroke(new BasicStroke(2));
+            w.setColor(new Color(255, 210, 70, ga));
+            w.drawRect((int) player.x - 6, (int) player.y - 6, Player.WIDTH + 12, Player.HEIGHT + 14);
+            w.setStroke(new BasicStroke(1));
+        }
 
         for (Explosion ex : explosions) {
             ex.draw(w);
@@ -1405,6 +1427,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
             g2.fillRect(0, 0, W, H);
         }
 
+        KeyCombo.drawToast(g2);
         Toolkit.getDefaultToolkit().sync();
     }
 
@@ -1444,6 +1467,10 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
             best = score;
         }
         center(g, String.format("%06d", best), 48, green);
+        if (KeyCombo.used) {
+            g.setFont(tinyFont);
+            text(g, "UNRANKED", 44, 64, new Color(255, 110, 200));
+        }
 
         for (int i = 0; i < lives; i++) {
             g.drawImage(ship.icon, W - 42 - i * 36, 14, null);

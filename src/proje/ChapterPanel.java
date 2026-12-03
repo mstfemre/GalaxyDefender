@@ -300,6 +300,7 @@ public class ChapterPanel extends JPanel implements ActionListener, KeyListener,
         g2.setColor(new Color(150, 150, 190));
         center(g2, "UP/DOWN: select   ENTER: continue   ESC: back", 700);
 
+        KeyCombo.drawToast(g2);
         Toolkit.getDefaultToolkit().sync();
     }
 }

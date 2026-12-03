@@ -115,12 +115,12 @@ public class MenuPanel extends JPanel implements ActionListener {
         for (int i = 0; i < 4; i++) {
             ShipType s = ShipType.ALL[i];
             int x = (tick * 2 + i * 190) % 760 - 60;
-            int y = 258 + (int) (Math.sin((tick + i * 30) / 15.0) * 3);
-            g2.setColor(new Color(s.color.getRed(), s.color.getGreen(), s.color.getBlue(), 40));
-            g2.fillRect(x - 40, y + 14, 40, 3);
+            int y = 250 + (int) (Math.sin((tick + i * 30) / 15.0) * 3);
+            g2.setColor(new Color(s.color.getRed(), s.color.getGreen(), s.color.getBlue(), 45));
+            g2.fillRect(x - 52, y + 17, 44, 3);
             AffineTransform old = g2.getTransform();
-            g2.rotate(Math.PI / 2, x + 15, y + 12);
-            Player.drawShip(g2, s, s.icon, x, y, 1, tick / 3, -4);
+            g2.rotate(Math.PI / 2, x + Player.WIDTH / 2.0, y + Player.HEIGHT / 2.0);
+            Player.drawShip(g2, s, s.sprite, x, y, 1, tick / 3, -2);
             g2.setTransform(old);
         }
 
@@ -144,6 +144,7 @@ public class MenuPanel extends JPanel implements ActionListener {
         g2.setColor(new Color(150, 150, 190));
         center(g2, "WASD: move  SPACE: fire  E: ability  Q: dash  ESC: pause", 690);
 
+        KeyCombo.drawToast(g2, 12);
         Toolkit.getDefaultToolkit().sync();
     }
 }

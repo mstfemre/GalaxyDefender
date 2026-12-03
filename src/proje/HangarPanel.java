@@ -316,6 +316,7 @@ public class HangarPanel extends JPanel implements ActionListener, KeyListener, 
         g2.setColor(new Color(150, 150, 190));
         center(g2, "LEFT/RIGHT: select   ENTER: launch   ESC: back", 320, 700);
 
+        KeyCombo.drawToast(g2);
         Toolkit.getDefaultToolkit().sync();
     }
 }
